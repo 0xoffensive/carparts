@@ -334,3 +334,80 @@ h1 { text-wrap: balance; }
 @media (max-width: 440px) {
   .brand span { display: none; }
 }
+
+/* ---------- v3: less polished, more printed and handled ---------- */
+:root {
+  --accent: #1f6b45;
+  --accent-ink: #ffffff;
+  --accent-soft: #d5e8dc;
+  --kraft: #f2c230;          /* price-sticker yellow */
+  --kraft-ink: #2a1c00;
+  --glass: rgba(31, 107, 69, 0.14);
+  --hard: var(--ink);
+}
+[data-theme="dark"] {
+  --accent: #5ccf97;
+  --accent-ink: #04210f;
+  --accent-soft: #163526;
+  --kraft: #e3b32e;
+  --kraft-ink: #1f1500;
+  --glass: rgba(92, 207, 151, 0.16);
+  --hard: #46506a;
+}
+body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] body { background-image: none; }
+
+/* squarer corners, heavier edges: printed forms, not app cards */
+.btn, input, select, textarea, .quick, .seg, .chip, .status, .code, .mine, .skel, .toast, kbd { border-radius: 2px; }
+.fit, .rail, .ledger-wrap, .ptile, .auth, .plate, .empty, .palette, .dialog { border-radius: 2px; }
+.fit { border: 2px solid var(--ink); box-shadow: 7px 7px 0 var(--hard); }
+.plate { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--hard); }
+.auth { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--hard); }
+.draw { border-bottom: 2px solid var(--ink); }
+.brow { padding-right: 18px; }
+.btn.primary { box-shadow: 2px 2px 0 var(--ink); }
+.btn.primary:active { box-shadow: none; transform: translate(2px, 2px); }
+.quick { min-width: 250px; justify-content: flex-start; background: var(--paper); }
+.status { text-transform: lowercase; letter-spacing: 0.01em; }
+.hero h1 { letter-spacing: -0.012em; }
+.hero-copy p { max-width: 30ch; }
+
+/* price sticker */
+.pricetag { clip-path: none; transform: rotate(-2.5deg); padding: 10px 20px; color: #b3150f; border: 2px solid #b3150f; box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.22); }
+.pricetag::before { display: none; }
+[data-theme="dark"] .pricetag { color: #8a0f0a; border-color: #8a0f0a; }
+
+/* margin note in marker */
+.draw { position: relative; }
+.scribble { position: absolute; top: 14px; left: 22px; display: flex; gap: 2px; align-items: flex-start; color: var(--accent); font: 700 1.9rem/1 "Caveat", cursive; transform: rotate(-5deg); pointer-events: none; }
+.scribble svg { width: 44px; height: 42px; margin-top: 22px; fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* plain closing line instead of a banner */
+.sell { background: none; color: var(--ink); border: 2px dashed var(--line-strong); border-radius: 2px; padding: 22px 26px; margin-top: 72px; }
+.sell p { margin: 0; opacity: 1; max-width: 62ch; }
+.makes .skel { margin: 3px 0; }
+
+/* ---------- site media: hero video, photo banner, login photo ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; margin-top: 28px; padding: 56px 44px; gap: 40px;
+  color: #fff; background: #0e1218; border: 2px solid var(--ink); border-radius: 2px; box-shadow: 7px 7px 0 var(--hard); }
+.hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero-shade { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 11, 16, 0.8) 0%, rgba(8, 11, 16, 0.5) 50%, rgba(8, 11, 16, 0.18) 100%); }
+.hero h1 { color: #fff; text-shadow: 0 2px 28px rgba(0, 0, 0, 0.5); }
+.hero-copy p { color: rgba(255, 255, 255, 0.88); }
+.hero .fit { border-color: #0e1218; box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55); }
+.sell { background-size: cover; background-position: center; color: #fff; border: 2px solid var(--ink); border-style: solid; padding: 34px 32px; }
+.sell p, .sell strong { color: #fff; }
+.authwrap { display: grid; grid-template-columns: minmax(0, 1fr) 420px; max-width: 900px; margin: 56px auto; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--hard); background: var(--paper); }
+.authimg { background-size: cover; background-position: 60% center; min-height: 440px; }
+.authwrap .auth { margin: 0; max-width: none; border: 0; box-shadow: none; }
+@media (max-width: 960px) {
+  .hero { padding: 28px 18px; }
+  .hero-shade { background: rgba(8, 11, 16, 0.62); }
+}
+@media (max-width: 760px) {
+  .authwrap { grid-template-columns: 1fr; margin: 32px auto; }
+  .authimg { display: none; }
+}

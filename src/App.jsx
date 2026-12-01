@@ -34,7 +34,7 @@ export default function App() {
           <NavLink className="navlink" to="/browse/manufacturers">Catalog</NavLink>
           <span className="spacer" />
           <button className="quick" onClick={() => window.dispatchEvent(new Event("palette:open"))}>
-            <SearchIcon /> <span>Quick find</span> <kbd>Ctrl K</kbd>
+            <SearchIcon /> <span>Search part or OE code</span>
           </button>
           <NavLink className="icon-btn saved-link" to="/saved" aria-label={`Saved parts (${saved.length})`}>
             <HeartIcon filled={saved.length > 0} />
@@ -64,7 +64,7 @@ export default function App() {
           <Route path="*" element={<p>Page not found. <Link to="/">Go to the home page</Link>.</p>} />
         </Routes>
       </main>
-      <footer className="foot">Car Parts. Parts listed against the exact car they fit.</footer>
+      <footer className="foot">Car Parts</footer>
       <Palette />
     </>
   );

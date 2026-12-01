@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import { useToast } from "../ui.jsx";
+import { media } from "../media.js";
 
 export default function Login() {
   const { login, register } = useAuth();
@@ -32,6 +33,8 @@ export default function Login() {
   }
 
   return (
+    <div className="authwrap">
+      {media.auth && <div className="authimg" style={{ backgroundImage: `url(${media.auth})` }} aria-hidden="true" />}
     <div className="auth">
       <div className="seg wide" role="tablist" aria-label="Account">
         <button role="tab" aria-selected={mode === "login"} className={mode === "login" ? "on" : ""}
@@ -57,6 +60,7 @@ export default function Login() {
         <ErrorBox error={error} />
         <button className="btn primary wide" disabled={busy}>{mode === "login" ? "Log in" : "Create account"}</button>
       </form>
+    </div>
     </div>
   );
 }

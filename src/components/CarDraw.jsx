@@ -53,9 +53,15 @@ export default function CarDraw({ sel }) {
   return (
     <svg className="draw-svg" viewBox="0 0 640 310" role="img"
       aria-label="Line drawing of a car that fills in as you choose your make, model, generation and engine">
+      <defs>
+        <filter id="pen" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" />
+        </filter>
+      </defs>
       <line className="ground" x1="16" y1="262" x2="624" y2="262" />
-      <g className="ghost"><Strokes /></g>
-      <g className="ink"><Strokes ink on={on} /></g>
+      <g className="ghost" filter="url(#pen)"><Strokes /></g>
+      <g className="ink" filter="url(#pen)"><Strokes ink on={on} /></g>
       <path className={`glow ${on[3] ? "on" : ""}`} d={BAY} />
 
       <g className={`callout ${on[0] ? "on" : ""}`}>
